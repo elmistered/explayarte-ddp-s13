@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 13 · Escenarios futuros: IA, blockchain y realidad expandida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#FBFAF7;--surface:#FFFFFF;--ink:#22282B;--teal:#0F5C5B;--teal-soft:#14807E;
+  --amber:#D6772E;--amber-light:#E8A85C;--mid:#6E7679;--border:#E4E1D9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bone);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;overflow:hidden}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;display:none;padding:6vh 7vw 9vh;overflow-y:auto;flex-direction:column;justify-content:center}
+.slide.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600}
+h3{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:600}
+p,li{font-size:clamp(.95rem,1.35vw,1.15rem);line-height:1.5}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:clamp(.72rem,.95vw,.85rem);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;font-weight:500}
+.mono{font-family:'IBM Plex Mono',monospace}
+.mid{color:var(--mid)}
+.amber{color:var(--amber)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:60ch;margin-top:1.2rem;color:var(--mid)}
+
+/* portada */
+.slide-portada{padding-left:calc(7vw + 14px)}
+.slide-portada::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--amber)}
+.slide-portada h1{font-size:clamp(2.4rem,6vw,4.8rem);max-width:16ch}
+.slide-portada .meta{margin-top:2.4rem;display:flex;gap:2.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--mid)}
+.slide-portada .meta b{display:block;color:var(--ink);font-weight:500;margin-top:.25rem}
+
+/* dark */
+.slide-dark{background:var(--ink);color:var(--bone)}
+.slide-dark .kicker{color:var(--amber-light)}
+.slide-dark .lead,.slide-dark .mid{color:#B9BEBF}
+.slide-dark h1 em{font-style:normal;color:var(--amber-light)}
+.voto{display:flex;gap:1.2rem;margin-top:2.4rem;flex-wrap:wrap}
+.voto div{border:1px solid #4A5256;padding:1.1rem 1.5rem;min-width:200px}
+.voto .mono{font-size:.75rem;color:var(--amber-light);letter-spacing:.1em}
+.voto h3{margin-top:.4rem;color:var(--bone)}
+
+/* header + índice */
+.indice{margin-top:2.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.indice div{background:var(--surface);border:1px solid var(--border);padding:1rem;border-top:3px solid var(--teal)}
+.indice div.hot{border-top-color:var(--amber)}
+.indice .mono{font-size:.75rem;color:var(--mid)}
+.indice h3{margin-top:.35rem;font-size:1.05rem}
+
+/* concepto */
+.concepto-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.fuente{background:var(--surface);border:1px solid var(--border);padding:1.4rem}
+.fuente .mono{font-size:.75rem;color:var(--teal);letter-spacing:.1em}
+.fuente h3{margin:.5rem 0 .6rem;font-size:1.35rem}
+.fuente p{color:var(--mid);font-size:.98rem}
+.ancla{margin-top:1.6rem;padding:1rem 1.2rem;border-left:4px solid var(--amber);background:var(--surface);max-width:70ch}
+.ancla p{font-size:.98rem}
+
+/* caso */
+.caso-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4rem;align-items:start;margin-top:.5rem}
+.caso-wrap p+p{margin-top:.8rem}
+.datos{background:var(--surface);border:1px solid var(--border);padding:1.3rem 1.4rem}
+.datos .mono.lbl{font-size:.72rem;letter-spacing:.12em;color:var(--mid);text-transform:uppercase}
+.dato-fig{padding:.8rem 0;border-bottom:1px dashed var(--border)}
+.dato-fig:last-of-type{border-bottom:none}
+.dato-fig .num{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;color:var(--teal)}
+.dato-fig .num.am{color:var(--amber)}
+.dato-fig .txt{font-size:.88rem;color:var(--mid);margin-top:.15rem}
+.fuente-nota{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--mid);margin-top:.9rem}
+.pregunta{margin-top:1.4rem;padding:1rem 1.2rem;background:var(--ink);color:var(--bone)}
+.pregunta .mono{font-size:.72rem;color:var(--amber-light);letter-spacing:.12em}
+.pregunta p{margin-top:.3rem;font-family:'Space Grotesk',sans-serif;font-size:clamp(1rem,1.5vw,1.25rem)}
+
+/* cadena */
+.cadena{display:flex;align-items:stretch;gap:0;margin-top:2rem;flex-wrap:wrap}
+.eslabon{flex:1;min-width:170px;background:var(--surface);border:1px solid var(--border);padding:1.1rem}
+.eslabon .mono{font-size:.75rem;color:var(--teal);font-weight:600}
+.eslabon.am .mono{color:var(--amber)}
+.eslabon h3{font-size:1rem;margin:.4rem 0 .35rem}
+.eslabon p{font-size:.88rem;color:var(--mid)}
+.flecha{display:flex;align-items:center;padding:0 .4rem;color:var(--amber);font-family:'IBM Plex Mono',monospace;font-size:1.3rem}
+
+/* modelo / letra chica */
+.letra{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+.letra .col{background:var(--surface);border:1px solid var(--border);padding:1.3rem}
+.letra .col.trampa{border-top:3px solid var(--amber)}
+.letra .col.ventaja{border-top:3px solid var(--teal)}
+.letra .mono{font-size:.75rem;letter-spacing:.12em}
+.letra ul{margin-top:.8rem;padding-left:1.1rem}
+.letra li{margin-bottom:.55rem;font-size:.98rem}
+
+/* díptico */
+.diptico{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+.dcaso{background:var(--surface);border:1px solid var(--border);padding:1.3rem}
+.dcaso .mono{font-size:.72rem;color:var(--mid);letter-spacing:.1em}
+.dcaso h3{margin:.4rem 0 .5rem}
+.dcaso p{font-size:.95rem;color:var(--mid)}
+
+/* taller / debate */
+.taller-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:start}
+.frame{background:var(--ink);color:var(--bone);padding:1.8rem}
+.frame .kicker{color:var(--amber-light)}
+.frame h2{color:var(--bone)}
+.frame p{color:#C9CDCE;margin-top:.9rem}
+.steps{display:flex;flex-direction:column;gap:.7rem}
+.step{display:grid;grid-template-columns:70px 1fr;gap:1rem;background:var(--surface);border:1px solid var(--border);padding:.9rem 1rem;align-items:start}
+.step .mono{font-size:.85rem;color:var(--amber);font-weight:600}
+.step h3{font-size:1rem}
+.step p{font-size:.9rem;color:var(--mid);margin-top:.2rem}
+.equipos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+.equipo{padding:1.3rem;border:1px solid #4A5256}
+.equipo .mono{font-size:.75rem;color:var(--amber-light);letter-spacing:.12em}
+.equipo h3{color:var(--bone);margin:.45rem 0 .5rem}
+.equipo p{font-size:.95rem;color:#B9BEBF}
+
+/* tarea + bridge */
+.tarea-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-top:1.2rem;align-items:start}
+.tarea-box{background:var(--surface);border:1px solid var(--border);padding:1.5rem;border-left:5px solid var(--teal)}
+.tarea-box ul{margin-top:.8rem;padding-left:1.1rem}
+.tarea-box li{margin-bottom:.5rem}
+.tarea-bridge{background:var(--ink);color:var(--bone);padding:1.5rem}
+.tarea-bridge .mono{font-size:.72rem;color:var(--amber-light);letter-spacing:.12em}
+.tarea-bridge .item{padding:.75rem 0;border-bottom:1px solid #3A4245}
+.tarea-bridge .item:last-child{border-bottom:none}
+.tarea-bridge h3{color:var(--bone);font-size:1.05rem;margin-top:.25rem}
+.tarea-bridge p{font-size:.88rem;color:#B9BEBF;margin-top:.2rem}
+
+/* nav */
+.nav{position:fixed;bottom:2.2vh;right:2.4vw;display:flex;gap:.5rem;align-items:center;z-index:10}
+.nav button{width:42px;height:42px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer;font-family:'IBM Plex Mono',monospace}
+.nav button:hover{background:var(--teal);color:var(--bone);border-color:var(--teal)}
+.counter{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--mid);margin-right:.6rem}
+body.dark-on .counter{color:#9AA0A2}
+.progress{position:fixed;bottom:0;left:0;height:4px;background:var(--amber);transition:width .3s ease;z-index:10}
+.brand{position:fixed;bottom:2.6vh;left:2.4vw;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--mid);letter-spacing:.1em;z-index:10}
+
+@media(max-width:900px){
+  .concepto-wrap,.caso-wrap,.letra,.diptico,.taller-wrap,.tarea-wrap,.equipos{grid-template-columns:1fr}
+  .flecha{transform:rotate(90deg);justify-content:center;width:100%;padding:.3rem 0}
+  .slide{justify-content:flex-start;padding-top:5vh}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 01 PORTADA -->
+<section class="slide slide-portada active">
+  <div class="kicker">Diseño de Proyectos · Sesión 13 · Unidad 7 (I)</div>
+  <h1>El futuro ya está en tu playlist</h1>
+  <p class="lead">Inteligencia artificial, blockchain y realidad expandida: qué cambian en la forma de crear, cobrar y vivir la música, y qué significa eso para tu proyecto.</p>
+  <div class="meta">
+    <div>Temas<b>7.1 y 7.2</b></div>
+    <div>Cierre<b>Debate en vivo</b></div>
+    <div>Docente<b>Ed Turner</b></div>
+  </div>
+</section>
+
+<!-- 02 APERTURA VOTO -->
+<section class="slide slide-dark">
+  <div class="kicker">Antes de empezar · voto a mano alzada</div>
+  <h1>En cinco años, ¿a la música independiente le va a ir <em>mejor</em> o <em>peor</em>?</h1>
+  <p class="lead">Voten ahora, sin pensarlo mucho. Lo anoto y al final de la clase volvemos a votar.</p>
+  <div class="voto">
+    <div><span class="mono">OPCIÓN A</span><h3>Mejor</h3></div>
+    <div><span class="mono">OPCIÓN B</span><h3>Peor</h3></div>
+    <div><span class="mono">OPCIÓN C</span><h3>Depende de qué</h3></div>
+  </div>
+</section>
+
+<!-- 03 ÍNDICE -->
+<section class="slide">
+  <div class="kicker">Mapa de la sesión · 90 min</div>
+  <h1>Tres tecnologías y una discusión</h1>
+  <div class="indice">
+    <div><span class="mono">06 MIN</span><h3>Apertura y voto</h3></div>
+    <div><span class="mono">26 MIN</span><h3>Inteligencia artificial</h3></div>
+    <div><span class="mono">12 MIN</span><h3>Blockchain</h3></div>
+    <div><span class="mono">10 MIN</span><h3>Realidad expandida</h3></div>
+    <div class="hot"><span class="mono">28 MIN</span><h3>Debate</h3></div>
+    <div><span class="mono">08 MIN</span><h3>Cierre y revoto</h3></div>
+  </div>
+</section>
+
+<!-- 04 CONCEPTO -->
+<section class="slide">
+  <div class="kicker">La idea de hoy</div>
+  <h2>Cada tecnología mueve una pregunta distinta</h2>
+  <div class="concepto-wrap">
+    <div class="fuente"><span class="mono">7.1 · IA</span><h3>¿Quién crea?</h3><p>Cuando una máquina compone, canta o produce, se mueve la línea entre el artista, la herramienta y la competencia.</p></div>
+    <div class="fuente"><span class="mono">7.1 y 7.2 · BLOCKCHAIN</span><h3>¿Quién es dueño y quién cobra?</h3><p>Registros públicos que permiten vender pedazos de una canción directo a los fans, sin intermediarios.</p></div>
+    <div class="fuente"><span class="mono">7.1 · REALIDAD EXPANDIDA</span><h3>¿Dónde pasa la experiencia?</h3><p>El concierto ya no solo ocurre en el venue: también en un visor, en un videojuego o en un holograma.</p></div>
+  </div>
+  <div class="ancla">
+    <p><b>Ancla:</b> para Howkins (<i>The Creative Economy</i>, 2001), en la economía creativa el valor está en las ideas y en quién es dueño de ellas. Estas tres tecnologías mueven justo eso: quién crea la idea, quién la posee y cómo se vive.</p>
+  </div>
+</section>
+
+<!-- 05 IA · VELVET SUNDOWN -->
+<section class="slide">
+  <div class="kicker">Bloque 1 · Inteligencia artificial · Caso 1</div>
+  <div class="caso-wrap">
+    <div>
+      <h2>The Velvet Sundown: la banda que no existía</h2>
+      <p>En junio de 2025 aparecieron en Spotify, Apple Music y Amazon dos álbumes de una banda de rock psicodélico. Entró a playlists, creció rapidísimo y nadie encontraba rastro de sus integrantes.</p>
+      <p>Después de semanas de sospechas, la banda cambió su bio en Spotify: era un proyecto hecho con inteligencia artificial, una "provocación artística". Su vocero reconoció que usaron Suno.</p>
+      <div class="pregunta"><span class="mono">PARA EL GRUPO</span><p>Si un oyente no sabe ni le importa que es IA, ¿contra quién compite esa banda por el algoritmo?</p></div>
+    </div>
+    <div class="datos">
+      <span class="mono lbl">Memo de datos</span>
+      <div class="dato-fig"><div class="num">+1 M</div><div class="txt">oyentes mensuales en Spotify (julio 2025)</div></div>
+      <div class="dato-fig"><div class="num am">~1 mes</div><div class="txt">entre su aparición y el millón de oyentes</div></div>
+      <div class="dato-fig"><div class="num">Suno</div><div class="txt">plataforma de IA que usaron para crear las canciones</div></div>
+      <div class="dato-fig"><div class="num am">Sin etiqueta</div><div class="txt">Spotify no la marcó como IA; Deezer sí etiqueta contenido generado con IA</div></div>
+      <div class="fuente-nota">Fuentes: Rolling Stone, AFP, Digital Music News (2025)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 IA · MAJORS VS SUNO/UDIO -->
+<section class="slide">
+  <div class="kicker">Bloque 1 · Inteligencia artificial · Caso 2</div>
+  <h2>De demandarlos a cobrarles: las disqueras contra Suno y Udio</h2>
+  <div class="cadena">
+    <div class="eslabon"><span class="mono">JUN 2024</span><h3>La demanda</h3><p>Universal, Sony y Warner demandan a Suno y Udio por entrenar su IA con música protegida sin permiso.</p></div>
+    <div class="flecha">→</div>
+    <div class="eslabon am"><span class="mono">OCT 2025</span><h3>Universal + Udio</h3><p>Arreglo y licencia para una plataforma nueva en 2026. Udio deja de permitir descargar las canciones.</p></div>
+    <div class="flecha">→</div>
+    <div class="eslabon am"><span class="mono">NOV 2025</span><h3>Warner + Udio y Suno</h3><p>Arreglos con los dos. Los artistas entran por opt-in. Suno además compra Songkick.</p></div>
+    <div class="flecha">→</div>
+    <div class="eslabon"><span class="mono">EN CURSO</span><h3>Lo que sigue abierto</h3><p>A finales de 2025, la parte de Universal y Sony contra Suno seguía en litigio.</p></div>
+  </div>
+  <div class="diptico">
+    <div class="dcaso"><span class="mono">MEMO DE DATOS</span><h3 style="color:var(--teal);font-family:'IBM Plex Mono',monospace;font-size:1.6rem">US$2.45 mil millones</h3><p>Valuación de Suno tras levantar US$250 millones en 2025.</p></div>
+    <div class="dcaso"><span class="mono">CONEXIÓN CON LA U4</span><h3>Opt-in = contrato</h3><p>Si tu voz o tu catálogo entran a una IA, lo decide un contrato. ¿Quién firma por ti si tus masters son de otro?</p></div>
+  </div>
+  <div class="fuente-nota">Fuentes: Music Business Worldwide, Billboard, Rolling Stone, Engadget, CTV News (2025)</div>
+</section>
+
+<!-- 07 IA · GRIMES -->
+<section class="slide">
+  <div class="kicker">Bloque 1 · Inteligencia artificial · Caso 3</div>
+  <div class="caso-wrap">
+    <div>
+      <h2>Grimes y Elf.Tech: tu voz como licencia</h2>
+      <p>En abril de 2023, después de la canción falsa de Drake y The Weeknd hecha con IA, Grimes hizo lo contrario a demandar: invitó a cualquiera a usar una versión de su voz.</p>
+      <p>Lanzó Elf.Tech, una plataforma donde subes tu voz y sale con la de ella. Si publicas la canción, Grimes se queda con la mitad de las regalías del master, como en cualquier colaboración.</p>
+      <div class="pregunta"><span class="mono">LETRA CHICA</span><p>Pudo hacerlo porque acababa de salir de su disquera y su modelo se entrenó con material que ella posee. ¿Tú podrías licenciar tu voz hoy?</p></div>
+    </div>
+    <div class="datos">
+      <span class="mono lbl">Memo de datos</span>
+      <div class="dato-fig"><div class="num am">50 %</div><div class="txt">de las regalías del master para Grimes</div></div>
+      <div class="dato-fig"><div class="num">GrimesAI-1</div><div class="txt">nombre con el que se publican las canciones</div></div>
+      <div class="dato-fig"><div class="num">2023</div><div class="txt">lanzamiento en beta, con distribución propia o vía TuneCore</div></div>
+      <div class="fuente-nota">Fuentes: Rolling Stone, NME, Mixmag, TuneCore (2023)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 IA · LETRA CHICA -->
+<section class="slide">
+  <div class="kicker">Bloque 1 · Inteligencia artificial · Para un proyecto independiente</div>
+  <h2>La IA como herramienta y como competencia</h2>
+  <div class="letra">
+    <div class="col ventaja"><span class="mono" style="color:var(--teal)">LO QUE TE DA</span>
+      <ul>
+        <li>Producción más barata: demos, mezcla, visuales, traducciones.</li>
+        <li>Una fuente nueva de ingreso si licencias tu voz o tu estilo, como Grimes.</li>
+        <li>Si tienes tus masters, tú decides si entras o no a un acuerdo como el de Suno o Udio.</li>
+      </ul>
+    </div>
+    <div class="col trampa"><span class="mono amber">LA TRAMPA</span>
+      <ul>
+        <li>Más música compitiendo por las mismas playlists y la misma atención.</li>
+        <li>Si no controlas tus derechos, otros negocian tu voz y tu catálogo por ti.</li>
+        <li>El público premia lo auténtico: un proyecto que oculta el uso de IA arriesga su credibilidad.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pregunta"><span class="mono">RÁPIDO, A MANO ALZADA</span><p>¿Quién ya usó IA en su proyecto? ¿Para qué?</p></div>
+</section>
+
+<!-- 09 BLOCKCHAIN CONCEPTO -->
+<section class="slide">
+  <div class="kicker">Bloque 2 · Blockchain y plataformas descentralizadas</div>
+  <h2>Blockchain, en corto</h2>
+  <div class="concepto-wrap">
+    <div class="fuente"><span class="mono">QUÉ ES</span><h3>Un libro de registro público</h3><p>Una lista de movimientos que comparten miles de computadoras. Nadie la controla solo y no se puede borrar.</p></div>
+    <div class="fuente"><span class="mono">TOKEN / NFT</span><h3>Un certificado digital</h3><p>Prueba que eres dueño de algo: una obra, un boleto o un pedazo de las regalías de una canción.</p></div>
+    <div class="fuente"><span class="mono">7.2 · PLATAFORMA DESCENTRALIZADA</span><h3>Venta directa</h3><p>El artista le vende al fan sin disquera de por medio, y el fan pasa de oyente a socio.</p></div>
+  </div>
+  <div class="ancla"><p>Esto conecta con la Unidad 2: si el streaming paga poco por cada play, ¿qué pasa si el fan, en lugar de solo escuchar, invierte en la canción?</p></div>
+</section>
+
+<!-- 10 BLOCKCHAIN · ROYAL / NAS -->
+<section class="slide">
+  <div class="kicker">Bloque 2 · Blockchain · Caso 4</div>
+  <div class="caso-wrap">
+    <div>
+      <h2>Royal: fans dueños de una canción de Nas</h2>
+      <p>Royal es una plataforma fundada en 2021 por el DJ 3LAU. Primero regaló a sus fans el 50% de las regalías de streaming de su canción "Worst Case".</p>
+      <p>En enero de 2022 Nas puso a la venta tokens de dos canciones, "Rare" y "Ultra Black". Cada token daba un porcentaje de lo que esas canciones ganan en streaming, y se agotaron en minutos.</p>
+      <div class="pregunta"><span class="mono">LETRA CHICA</span><p>Nas eligió esas canciones porque es dueño de sus masters. No puedes vender un pedazo de algo que tiene tu disquera. Regresamos a la Unidad 4.</p></div>
+    </div>
+    <div class="datos">
+      <span class="mono lbl">Memo de datos</span>
+      <div class="dato-fig"><div class="num">US$99</div><div class="txt">token "Gold" de "Rare": 0.0133% de sus regalías de streaming</div></div>
+      <div class="dato-fig"><div class="num am">US$12,306.59</div><div class="txt">pagados a los fans dueños de "Rare" en julio de 2022</div></div>
+      <div class="dato-fig"><div class="num">US$19,980.72</div><div class="txt">pagados a los fans de "Worst Case" (3LAU)</div></div>
+      <div class="fuente-nota">Fuentes: MIDiA Research, Hypebeast, Cointelegraph (2022)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 REALIDAD EXPANDIDA · METALLICA -->
+<section class="slide">
+  <div class="kicker">Bloque 3 · Realidad expandida · Caso 5</div>
+  <div class="caso-wrap">
+    <div>
+      <h2>Metallica en un visor, grabado en la CDMX</h2>
+      <p>En marzo de 2025 Apple estrenó para su visor Vision Pro un concierto inmersivo de Metallica, grabado en la Ciudad de México durante la gira M72. Puedes verlo desde el escenario, desde backstage o desde el "Snake Pit", el foso de fans en medio del escenario.</p>
+      <p>En la Sesión 10 vimos ABBA Voyage y a Travis Scott en Fortnite. Aquí la idea es otra: no se inventa un show nuevo, se graba uno real para que se viva desde cualquier lugar.</p>
+      <div class="pregunta"><span class="mono">LETRA CHICA</span><p>El concierto es gratis, pero el visor no. ¿Para quién es en realidad esta experiencia?</p></div>
+    </div>
+    <div class="datos">
+      <span class="mono lbl">Memo de datos</span>
+      <div class="dato-fig"><div class="num">65,000</div><div class="txt">fans en el concierto de la CDMX</div></div>
+      <div class="dato-fig"><div class="num">14</div><div class="txt">cámaras inmersivas, con video de 180° y audio espacial</div></div>
+      <div class="dato-fig"><div class="num am">US$3,499</div><div class="txt">precio del Vision Pro en su lanzamiento (2024)</div></div>
+      <div class="fuente-nota">Fuentes: Apple Newsroom, TechRadar, Cult of Mac (2025)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 APLÍCALO -->
+<section class="slide">
+  <div class="kicker">Aplícalo a tu proyecto · 2 min, en silencio</div>
+  <h2>¿Cuál de las tres le pega a tu proyecto en cinco años?</h2>
+  <div class="diptico">
+    <div class="dcaso"><span class="mono">ESCRIBE UNA LÍNEA</span><h3>La oportunidad</h3><p>Qué podría hacer tu proyecto con IA, blockchain o realidad expandida que hoy no puede.</p></div>
+    <div class="dcaso"><span class="mono">ESCRIBE OTRA LÍNEA</span><h3>El riesgo</h3><p>Qué le podría quitar esa misma tecnología: atención, ingresos, control de tus derechos.</p></div>
+  </div>
+  <div class="ancla"><p>Guárdenlo. Esto es el borrador de la <b>pieza 5</b> de su trabajo final, la de tendencias, y les sirve como argumento para el debate.</p></div>
+</section>
+
+<!-- 13 DEBATE -->
+<section class="slide slide-dark">
+  <div class="kicker">Debate · cuenta para su evaluación final (experiencia + debate, 15%)</div>
+  <h1>¿Cómo va a cambiar la industria musical <em>independiente</em> en los próximos cinco años?</h1>
+  <div class="equipos">
+    <div class="equipo"><span class="mono">EQUIPO A</span><h3>Le va a ir mejor</h3><p>La tecnología abarata, abre ingresos nuevos y quita intermediarios.</p></div>
+    <div class="equipo"><span class="mono">EQUIPO B</span><h3>Le va a ir peor</h3><p>Más ruido, más competencia contra la IA y menos control de los derechos.</p></div>
+    <div class="equipo"><span class="mono">COMITÉ</span><h3>Decide quién convenció</h3><p>Pregunta, presiona y al final explica su veredicto con razones.</p></div>
+  </div>
+</section>
+
+<!-- 14 DEBATE · REGLAS -->
+<section class="slide">
+  <div class="kicker">Debate · cómo funciona</div>
+  <div class="taller-wrap">
+    <div class="frame">
+      <div class="kicker">Una regla</div>
+      <h2>Cada argumento lleva un dato o un caso</h2>
+      <p>Pueden usar los de hoy o cualquiera del semestre: Bad Bunny, Sofar, Tiny Desk, SACM, contratos, lo que sea. Si no hay dato, el argumento no cuenta.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="mono">6 MIN</span><div><h3>Preparación</h3><p>Cada equipo arma tres argumentos con su dato. El comité prepara sus preguntas.</p></div></div>
+      <div class="step"><span class="mono">3+3</span><div><h3>Apertura</h3><p>Tres minutos por equipo para presentar su postura.</p></div></div>
+      <div class="step"><span class="mono">8 MIN</span><div><h3>Cruce</h3><p>Réplicas y preguntas del comité a los dos equipos.</p></div></div>
+      <div class="step"><span class="mono">4 MIN</span><div><h3>Veredicto</h3><p>El comité decide y explica por qué.</p></div></div>
+      <div class="step"><span class="mono">4 MIN</span><div><h3>Abierto</h3><p>Ya sin equipos: ¿qué piensan de verdad?</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 CIERRE -->
+<section class="slide">
+  <div class="kicker">Cierre · revoto</div>
+  <h2>Volvemos a votar: ¿mejor, peor o depende?</h2>
+  <p class="lead">¿Alguien cambió de opinión? ¿Qué dato lo movió?</p>
+  <div class="tarea-wrap">
+    <div class="tarea-box">
+      <div class="kicker">Para su trabajo final</div>
+      <h3>Pieza 5 · Tendencias</h3>
+      <ul>
+        <li>Lo que escribieron en "aplícalo a tu proyecto" es su punto de partida.</li>
+        <li>Respondan: qué tecnología le pega a su proyecto, cómo la aprovecharían y qué riesgo cuidarían.</li>
+        <li>Se completa con la Sesión 14 (grabada).</li>
+      </ul>
+    </div>
+    <div class="tarea-bridge">
+      <span class="mono">LO QUE SIGUE</span>
+      <div class="item"><span class="mono">GRABADA</span><h3>Sesión 14 · Prácticas emergentes</h3><p>Lo interdisciplinario en música y artes vivas.</p></div>
+      <div class="item"><span class="mono">GRABADA</span><h3>Sesión 15 · Cómo armar y defender tu plan</h3><p>El documento, los 12 minutos y las preguntas del comité.</p></div>
+      <div class="item"><span class="mono">9 DE DICIEMBRE</span><h3>Defensa final</h3><p>Su plan frente al comité de inversión.</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="brand">DISEÑO DE PROYECTOS · S13</div>
+<div class="nav">
+  <span class="counter" id="counter">01 / 15</span>
+  <button id="prev" aria-label="Anterior">←</button>
+  <button id="next" aria-label="Siguiente">→</button>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const pad=n=>String(n).padStart(2,'0');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('counter').textContent=pad(i+1)+' / '+pad(slides.length);
+  document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+  document.body.classList.toggle('dark-on',slides[i].classList.contains('slide-dark'));
+}
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+});
+let x0=null;
+document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null});
+show(0);
+</script>
+</body>
+</html>
